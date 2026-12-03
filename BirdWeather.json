@@ -3,7 +3,7 @@
   "info": {
     "title": "BirdWeather REST API",
     "description": "Unofficial OpenAPI description generated from the [BirdWeather documentation](https://app.birdweather.com/api/v1). It is not published or endorsed by BirdWeather.\n\nThis is the documentation for V1 of the BirdWeather API.\n\n- **Production:** [https://app.birdweather.com/api/v1](https://app.birdweather.com/api/v1)\n\nPOST parameters can be passed either as a JSON object string `(application/json)` or as HTML encoded form parameters `(application/x-www-form-urlencoded)`. The examples below will use JSON.\n\nFor authenticated requests, the authentication token is passed as the `{token}` path segment. User endpoints additionally accept it as a JSON or form parameter `token`, or using the `Authorization` or `X-Auth-Token` header.\n\nAdministrators may instead authenticate with an administrator API token, obtained from the BirdWeather admin. This token is **only** read from the `Authorization` (as `Bearer <token>`) or `X-Auth-Token` header — never from the URL or a request parameter. When it is supplied, station endpoints accept a numeric **station id** in place of the station’s own token, and are not restricted to active stations. An administrator token grants full read and write access to every station, including destructive endpoints, so it should be treated as a password and regenerated in the admin if exposed.\n\nFor support, please contact [support@birdweather.com](mailto:support@birdweather.com).",
-    "version": "1.20261114",
+    "version": "1.20261203",
     "x-source-url": "https://app.birdweather.com/api/v1",
     "contact": {
       "name": "BirdWeather support",
@@ -2118,6 +2118,14 @@
                     "maximum": 0.25,
                     "format": "float",
                     "description": "Set minimum confidence for flagging human detections (0.01 … 0.25) [default: 0.04]. A lower value is more sensitive and will result in more soundscapes being auto-purged."
+                  },
+                  "probabilityModel": {
+                    "type": "string",
+                    "description": "Species probability model (geomodel) used to score detections: `BirdWeather`, `BirdNET`, `Fogleman`, `iNaturalist` or `Geomodel V3`. Blank resets to the default."
+                  },
+                  "analyzer": {
+                    "type": "object",
+                    "description": "Analyzer configuration, keyed by analyzer type, e.g. `{ \"bat\": { … } }`."
                   }
                 }
               },
@@ -2170,6 +2178,14 @@
                     "maximum": 0.25,
                     "format": "float",
                     "description": "Set minimum confidence for flagging human detections (0.01 … 0.25) [default: 0.04]. A lower value is more sensitive and will result in more soundscapes being auto-purged."
+                  },
+                  "probabilityModel": {
+                    "type": "string",
+                    "description": "Species probability model (geomodel) used to score detections: `BirdWeather`, `BirdNET`, `Fogleman`, `iNaturalist` or `Geomodel V3`. Blank resets to the default."
+                  },
+                  "analyzer": {
+                    "type": "object",
+                    "description": "Analyzer configuration, keyed by analyzer type, e.g. `{ \"bat\": { … } }`."
                   }
                 }
               }
