@@ -3,7 +3,7 @@
   "info": {
     "title": "BirdWeather REST API",
     "description": "Unofficial OpenAPI description generated from the [BirdWeather documentation](https://app.birdweather.com/api/v1). It is not published or endorsed by BirdWeather.\n\nThis is the documentation for V1 of the BirdWeather API.\n\n- **Production:** [https://app.birdweather.com/api/v1](https://app.birdweather.com/api/v1)\n\nPOST parameters can be passed either as a JSON object string `(application/json)` or as HTML encoded form parameters `(application/x-www-form-urlencoded)`. The examples below will use JSON.\n\nFor authenticated requests, the authentication token is passed as the `{token}` path segment. User endpoints additionally accept it as a JSON or form parameter `token`, or using the `Authorization` or `X-Auth-Token` header.\n\nAdministrators may instead authenticate with an administrator API token, obtained from the BirdWeather admin. This token is **only** read from the `Authorization` (as `Bearer <token>`) or `X-Auth-Token` header — never from the URL or a request parameter. When it is supplied, station endpoints accept a numeric **station id** in place of the station’s own token, and are not restricted to active stations. An administrator token grants full read and write access to every station, including destructive endpoints, so it should be treated as a password and regenerated in the admin if exposed.\n\nFor support, please contact [support@birdweather.com](mailto:support@birdweather.com).",
-    "version": "1.20261203",
+    "version": "1.20261216",
     "x-source-url": "https://app.birdweather.com/api/v1",
     "contact": {
       "name": "BirdWeather support",
@@ -2121,7 +2121,11 @@
                   },
                   "probabilityModel": {
                     "type": "string",
-                    "description": "Species probability model (geomodel) used to score detections: `BirdWeather`, `BirdNET`, `Fogleman`, `iNaturalist` or `Geomodel V3`. Blank resets to the default."
+                    "description": "Species probability model (geomodel) used to score detections: `BirdWeather`, `BirdNET`, `Fogleman`, `iNaturalist`, `Geomodel V3` or `Geomodel V4`. Blank resets to the default. Use `Geomodel V4` together with `analyzerType: \"v3\"`."
+                  },
+                  "analyzerType": {
+                    "type": "string",
+                    "description": "Acoustic model: `default` (BirdNET 2.4) or `v3` (BirdNET 3.0). Use `v3` together with `probabilityModel: \"Geomodel V4\"`."
                   },
                   "analyzer": {
                     "type": "object",
@@ -2181,7 +2185,11 @@
                   },
                   "probabilityModel": {
                     "type": "string",
-                    "description": "Species probability model (geomodel) used to score detections: `BirdWeather`, `BirdNET`, `Fogleman`, `iNaturalist` or `Geomodel V3`. Blank resets to the default."
+                    "description": "Species probability model (geomodel) used to score detections: `BirdWeather`, `BirdNET`, `Fogleman`, `iNaturalist`, `Geomodel V3` or `Geomodel V4`. Blank resets to the default. Use `Geomodel V4` together with `analyzerType: \"v3\"`."
+                  },
+                  "analyzerType": {
+                    "type": "string",
+                    "description": "Acoustic model: `default` (BirdNET 2.4) or `v3` (BirdNET 3.0). Use `v3` together with `probabilityModel: \"Geomodel V4\"`."
                   },
                   "analyzer": {
                     "type": "object",
